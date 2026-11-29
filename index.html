@@ -597,4 +597,36 @@ setInterval(()=>{if(cur!=5||!bs.length)return;setB(bs[Math.random()*bs.length|0]
   };
 })();
 
-</script></body></html>
+</script><script>
+// FAJWA -> CONTACT: the hero walks across the cats' bridge and jumps the gaps left by missing skills
+(function(){
+ const base=go;let xT=[],xing=false;
+ const stopX=()=>{(xT.ui||[]).forEach(e=>e.style.visibility='');xT.forEach(clearTimeout);xT=[];xing=false;const h=document.getElementById('hero');h.getAnimations().forEach(a=>{if(a.id=='fjx')a.cancel()});h.style.transition=''};
+ function cross(){
+  const hero=document.getElementById('hero'),br=document.getElementById('fjbr'),par=hero.offsetParent||stEl,n=FJ_SK.length;
+  xing=true;fjT.forEach(clearTimeout);fjT=[];
+  const ui=[...document.querySelectorAll('#s6 .panel,#s6 .fjm,#s6 .hint')];ui.forEach(e=>e.style.visibility='hidden');xT.ui=ui;
+  // finish the bridge right away if the cats were still building it
+  if(br.querySelectorAll('.pl').length<n){br.innerHTML='';FJ_SK.forEach(([nm,st],k)=>{const l=`calc(${k/n*100}% + 2px)`,w=`calc(${100/n}% - 4px)`;
+    if(st=='missing'){const h=document.createElement('i');h.className='hole';h.style.left=l;h.style.width=w;br.appendChild(h)}
+    else{const p=document.createElement('i');p.className='pl '+st;p.style.left=l;p.style.width=w;p.style.opacity=1;br.appendChild(p)}})}
+  fjCls('fjsp','fjbd');
+  const pr=par.getBoundingClientRect(),b=br.getBoundingClientRect(),bl=b.left-pr.left,bw=b.width,pw=bw/n,hh=hero.getBoundingClientRect().height;
+  const v=Math.max(pr.width*.3,230),wait=stEl.classList.contains('fjsp')?0:0;
+  // waypoints: [x, jump?]
+  const pts=[];let k=0;pts.push([bl+pw*.15,false]);
+  while(k<n){if(FJ_SK[k][1]=='missing'){let e=k;while(e+1<n&&FJ_SK[e+1][1]=='missing')e++;pts.push([bl+k*pw-pw*.1,false]);pts.push([bl+(e+1)*pw+pw*.2,true]);k=e+1}else k++}
+  pts.push([bl+bw+pw*.6,false]);
+  let x=parseFloat(getComputedStyle(hero).left),t=wait;hero.classList.add('walk');
+  pts.forEach(([nx,jump])=>{const d=Math.max(1,Math.abs(nx-x)),ms=jump?Math.max(520,d/v*1000):d/v*1000,from=x;x=nx;
+   xT.push(setTimeout(()=>{hero.style.transition=`left ${ms}ms linear`;hero.style.left=nx+'px';
+    if(jump){const up=Math.min(90,hh*.28);const a=hero.animate([{transform:'translateX(-50%) translateY(0)'},{transform:`translateX(-50%) translateY(-${up}px)`,offset:.5,easing:'ease-in'},{transform:'translateX(-50%) translateY(0)'}],{duration:ms,easing:'ease-out'});a.id='fjx';
+     [cat,typeof bcat!='undefined'?bcat:null].forEach(c=>{const j=c&&c.querySelector('.cj');j&&j.animate([{transform:'translateY(0)'},{transform:'translateY(-14px)'},{transform:'translateY(0)'}],{duration:420,delay:ms*.4})})}},t));t+=ms});
+  xT.push(setTimeout(()=>{xing=false;hero.style.transition='';base(7);setTimeout(()=>ui.forEach(e=>e.style.visibility=''),1500)},t))}
+ go=function(i){i=Math.max(0,Math.min(7,i));
+  if(xing){stopX();return base(i)}
+  if(i==7&&cur==6&&stEl.classList.contains('fj'))return cross();
+  return base(i)};
+})();
+</script>
+</body></html>
