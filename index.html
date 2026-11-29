@@ -42,6 +42,34 @@ body{height:100%;margin:0;background:#1a0b2e;overflow:hidden;font-family:"Trebuc
  linear-gradient(#4a3596,#2e2170 60%,#1d1450);transition:height .8s ease-out,transform 1.1s cubic-bezier(.5,0,.3,1)}
 .fje.l{left:0}.fje.r{right:0}
 #st.fj .fje{height:var(--fjg)}
+.fjbr:before{display:none}
+.fjrg{position:absolute;left:calc(50% - var(--fjd));width:calc(2 * var(--fjd));bottom:calc(var(--fjg) - 4px);height:64px;opacity:0;transition:opacity .6s;pointer-events:none;z-index:0}
+#st.fjbd .fjrg{opacity:1}#st.fjbd #s6 .hint{opacity:0!important}
+.fjab{background:linear-gradient(#2a1d66,#160f3d)!important}.fjab i{display:none}
+.fjrg .rp{stroke-width:5}.fjrg .rp.hi{stroke:#d9ad6e;stroke-width:2.2}
+.fjbr .pl{height:12px}
+
+.fjrg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fjrg .rp{fill:none;stroke:#1a0b2e;stroke-width:4;vector-effect:non-scaling-stroke}
+.fjrg .rp.hi{stroke:#c79a5e;stroke-width:1.6}
+.fjrg .rp.b{stroke:#1a0b2e;stroke-width:2;opacity:.55}
+.fjrg .hg path{stroke:#2a1a3a;stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:.85}
+.fjrg .post{position:absolute;bottom:-2px;width:10px;height:66px;background:linear-gradient(90deg,#6b4526 0 50%,#8d5e33 50%);border:2px solid #1a0b2e;box-sizing:border-box}
+.fjrg .post.l{left:-8px}.fjrg .post.r{right:-8px}
+.fjrg .post:before{content:"";position:absolute;left:-4px;top:-14px;width:14px;height:12px;background:#ffd27a;border:2px solid #1a0b2e;box-sizing:border-box;box-shadow:0 0 14px 5px rgba(255,190,90,.55)}
+.fjrg .post:after{content:"";position:absolute;left:-5px;top:-18px;width:16px;height:5px;background:#3a2650;border:2px solid #1a0b2e;box-sizing:border-box}
+.fjbr .pl{height:11px;border:2px solid #1a0b2e;background-image:repeating-linear-gradient(90deg,transparent 0 9px,rgba(26,11,46,.28) 9px 10px)!important}
+.fjbr .pl.have{background-color:#a995ff;box-shadow:0 0 10px 1px #b49dff,inset 0 2px 0 #e4dcff}
+.fjbr .pl.partial{background-color:#d6cbff;box-shadow:0 0 6px #c9bbff,inset 0 2px 0 #fff}
+.fjbr .pl.missing{background-color:#f0a63c;box-shadow:0 0 10px 1px #ffb04d,inset 0 2px 0 #ffd89a}
+.fjbr .hole{height:11px;border:2px dashed #ffb04d;background:rgba(255,176,77,.18)}
+.fjbr .tg{background:#fff;color:#2a1f55;border:2px solid #1a0b2e;border-radius:9px;box-shadow:2px 2px 0 #1a0b2e,0 0 10px rgba(255,255,255,.35);padding:3px 7px 3px 6px;font:900 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fjbr .tg:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px;background:#6b4ce6}
+.fjbr .tg.partial:before{background:#b49dff}.fjbr .tg.missing:before{background:#f59a2e}
+.fjbr .tg.have,.fjbr .tg.partial,.fjbr .tg.missing{background:#fff;color:#2a1f55}
+.fjbr .ln{width:0;background:none;border-left:2px dashed rgba(255,255,255,.8)}
+@media(max-width:760px){.fjbr .tg{font-size:8.5px;padding:2px 4px}.fjbr .tg:before{width:5px;height:5px;margin-right:2px}.fjrg{height:48px}}
+
 #st.fj #s6{opacity:1}
 #s6 .panel,#s6 .fjm,#s6 .hint{transition:opacity .5s}
 #s6:not(.on) .panel,#s6:not(.on) .fjm,#s6:not(.on) .hint{opacity:0!important}
@@ -318,7 +346,7 @@ body{height:100%;margin:0;background:#1a0b2e;overflow:hidden;font-family:"Trebuc
 <div class="fjab"><i></i><i></i><i></i></div>
 <div class="fje l"><i class="gr"></i></div><div class="fje r"><i class="gr"></i></div>
 <svg class="fjck" viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M10 0L6 18L13 34L7 52L14 70L8 86L11 100" fill="none" stroke="#1a0b2e" stroke-width="3"/></svg>
-<div class="fjbr" id="fjbr"></div></div>
+<div class="fjrg"><svg viewBox="0 0 100 64" preserveAspectRatio="none"><g class="hg"><path d="M12.5 10.6V59.9"/><path d="M25.0 15.2V61.5"/><path d="M37.5 18.1V62.6"/><path d="M50.0 19.0V63.0"/><path d="M62.5 18.1V62.6"/><path d="M75.0 15.2V61.5"/><path d="M87.5 10.6V59.9"/></g><path class="rp" d="M0 4Q50 64 100 4"/><path class="rp hi" d="M0 4Q50 64 100 4"/><path class="rp b" d="M0 50Q50 64 100 50"/></svg><i class="post l"></i><i class="post r"></i></div><div class="fjbr" id="fjbr"></div></div>
 <div class="panel">
 <h2>FAJWA · LLM + RAG Skill-Gap Analyzer</h2><p>Personal project. Compares a job posting with a resume and shows which required skills are proven, partial or missing — in Arabic and English.</p>
 <ul><li>BM25 retrieval over a 145-skill tech taxonomy, then LLM extraction (Gemini) to structured JSON</li><li>Every skill must quote a source line, verified verbatim — ungrounded claims are rejected</li><li>F1 <b>17.6 → 74.5</b> over a keyword baseline on paraphrased postings; 86.2 → 89.3 on real ones</li><li>Free on GitHub Pages behind a rate-limited Cloudflare Worker with model fallback</li></ul>
@@ -421,9 +449,9 @@ function fjRun(){fjStop();if(cur!=6)return;
  [cat,B].forEach(c=>c&&c.classList.add('fjw8'));B&&B.classList.add('cflip');
  order.forEach(([who,k],step)=>{const t=3000+step*720,[name,st]=FJ_SK[k],c=who=='A'?cat:B;
   later(t,()=>{
-   const pl=document.createElement('i');pl.className='pl '+st;pl.style.left=`calc(${k/n*100}% + 2px)`;pl.style.width=`calc(${100/n}% - 4px)`;br.appendChild(pl);
+   const pl=document.createElement('i');pl.className='pl '+st;pl.style.top=Math.round(5*Math.sin(Math.PI*(k+.5)/n))+'px';pl.style.left=`calc(${k/n*100}% + 2px)`;pl.style.width=`calc(${100/n}% - 4px)`;br.appendChild(pl);
    pl.style.opacity=1;pl.animate([{transform:'translateY(-30px)',opacity:0},{transform:'translateY(3px)',opacity:1,offset:.75},{transform:'translateY(0)',opacity:1}],{duration:380,easing:'steps(6,end)'});
-   const tg=document.createElement('span');tg.className='tg '+st;tg.textContent=(st=='have'?'✓ ':st=='partial'?'◐ ':'✗ ')+name;
+   const tg=document.createElement('span');tg.className='tg '+st;tg.textContent=name;
    tg.style.left=`calc(${(k+.5)/n*100}%)`;const ch=(cat?cat.getBoundingClientRect().height:60),ty=-(ch+16+(k%2?24:0));tg.style.top=ty+'px';br.appendChild(tg);const ln=document.createElement('i');ln.className='ln';ln.style.left=`calc(${(k+.5)/n*100}% - 1px)`;ln.style.top=(ty+14)+'px';ln.style.height=(-ty-14)+'px';br.appendChild(ln);
    const line=document.createElement('div');line.className=st;line.textContent=(st=='have'?'✓ ':st=='partial'?'◐ ':'✗ ')+name+(st=='have'?' — in your CV':st=='partial'?' — weak proof':' — missing');
    list.prepend(line);while(list.children.length>3)list.lastChild.remove();
@@ -431,7 +459,7 @@ function fjRun(){fjStop();if(cur!=6)return;
    else{nM++;set('fjM',nM);
     later(380,()=>{pl.animate([{transform:'rotate(0)'},{transform:'rotate(-10deg)'},{transform:'rotate(9deg)'},{transform:'rotate(0)'}],{duration:260});
      later(280,()=>{const f=pl.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translateY(120px) rotate(45deg)',opacity:0}],{duration:700,easing:'steps(8,end)',fill:'forwards'});
-      const h=document.createElement('i');h.className='hole';h.style.left=pl.style.left;h.style.width=pl.style.width;br.appendChild(h)})})}
+      const h=document.createElement('i');h.className='hole';h.style.top=pl.style.top;h.style.left=pl.style.left;h.style.width=pl.style.width;br.appendChild(h)})})}
    // the cat steps onto the plank it just laid; it hops when the plank under it is gone
    if(c){if(st=='missing'){hop(c)}else{const edge=who=='A'?`calc(${pos(k+1)} - var(--h)*.46*.85)`:`calc(${pos(k)} - var(--h)*.46*.15)`;c.style.left=edge}}
   })});
@@ -611,9 +639,9 @@ setInterval(()=>{if(cur!=5||!bs.length)return;setB(bs[Math.random()*bs.length|0]
   xing=true;fjT.forEach(clearTimeout);fjT=[];
   const ui=[...document.querySelectorAll('#s6 .panel,#s6 .fjm,#s6 .hint')];ui.forEach(e=>e.style.visibility='hidden');xT.ui=ui;
   // finish the bridge right away if the cats were still building it
-  if(br.querySelectorAll('.pl').length<n){br.innerHTML='';FJ_SK.forEach(([nm,st],k)=>{const l=`calc(${k/n*100}% + 2px)`,w=`calc(${100/n}% - 4px)`;
-    if(st=='missing'){const h=document.createElement('i');h.className='hole';h.style.left=l;h.style.width=w;br.appendChild(h)}
-    else{const p=document.createElement('i');p.className='pl '+st;p.style.left=l;p.style.width=w;p.style.opacity=1;br.appendChild(p)}})}
+  if(br.querySelectorAll('.pl').length<n){br.innerHTML='';FJ_SK.forEach(([nm,st],k)=>{const l=`calc(${k/n*100}% + 2px)`,w=`calc(${100/n}% - 4px)`,tp=Math.round(5*Math.sin(Math.PI*(k+.5)/n))+'px';
+    if(st=='missing'){const h=document.createElement('i');h.className='hole';h.style.top=tp;h.style.left=l;h.style.width=w;br.appendChild(h)}
+    else{const p=document.createElement('i');p.className='pl '+st;p.style.top=tp;p.style.left=l;p.style.width=w;p.style.opacity=1;br.appendChild(p)}})}
   fjCls('fjsp','fjbd');
   const pr=par.getBoundingClientRect(),b=br.getBoundingClientRect(),bl=b.left-pr.left,bw=b.width,pw=bw/n,hh=hero.getBoundingClientRect().height;
   const v=Math.max(pr.width*.3,230),wait=stEl.classList.contains('fjsp')?0:0;
