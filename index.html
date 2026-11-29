@@ -28,7 +28,7 @@ body{height:100%;margin:0;background:#1a0b2e;overflow:hidden;font-family:"Trebuc
 #cat.z3{left:calc(50% - var(--h)*.69 - 4px)}
 #cat.z5{left:calc(28% + var(--h)*.28)}#cat.z7{left:calc(24% + var(--h)*.27)}#cat.z6{left:calc(50% - var(--fjd) - var(--h)*.46 - 2px)}
 #cat.drop{animation:cdrop .5s ease-out}
-#st{--fjd:min(26vw,300px);--fjg:min(15vh,110px)}
+#st{--fjd:min(26vw,300px);--fjg:10px}
 #st.fj .sky{background:linear-gradient(#2e2170 0%,#6b4ce6 34%,#c48ad8 62%,#ffc98a 100%)}
 #hero{transition:left 1s ease-in-out,bottom .8s ease-in-out}
 #cat,#bcat{transition:left 1s ease-in-out .15s,bottom .8s ease-in-out,opacity .4s}
@@ -424,7 +424,7 @@ function fjRun(){fjStop();if(cur!=6)return;
    const pl=document.createElement('i');pl.className='pl '+st;pl.style.left=`calc(${k/n*100}% + 2px)`;pl.style.width=`calc(${100/n}% - 4px)`;br.appendChild(pl);
    pl.style.opacity=1;pl.animate([{transform:'translateY(-30px)',opacity:0},{transform:'translateY(3px)',opacity:1,offset:.75},{transform:'translateY(0)',opacity:1}],{duration:380,easing:'steps(6,end)'});
    const tg=document.createElement('span');tg.className='tg '+st;tg.textContent=(st=='have'?'✓ ':st=='partial'?'◐ ':'✗ ')+name;
-   tg.style.left=`calc(${(k+.5)/n*100}%)`;tg.style.top=(k%2?40:18)+'px';br.appendChild(tg);const ln=document.createElement('i');ln.className='ln';ln.style.left=`calc(${(k+.5)/n*100}% - 1px)`;ln.style.height=(k%2?40:18)+'px';br.appendChild(ln);
+   tg.style.left=`calc(${(k+.5)/n*100}%)`;const ch=(cat?cat.getBoundingClientRect().height:60),ty=-(ch+16+(k%2?24:0));tg.style.top=ty+'px';br.appendChild(tg);const ln=document.createElement('i');ln.className='ln';ln.style.left=`calc(${(k+.5)/n*100}% - 1px)`;ln.style.top=(ty+14)+'px';ln.style.height=(-ty-14)+'px';br.appendChild(ln);
    const line=document.createElement('div');line.className=st;line.textContent=(st=='have'?'✓ ':st=='partial'?'◐ ':'✗ ')+name+(st=='have'?' — in your CV':st=='partial'?' — weak proof':' — missing');
    list.prepend(line);while(list.children.length>3)list.lastChild.remove();
    if(st=='have'){nH++;set('fjH',nH)}else if(st=='partial'){nP++;set('fjP',nP);later(400,()=>pl.animate([{transform:'rotate(0)'},{transform:'rotate(-7deg)'},{transform:'rotate(0)'}],{duration:260}))}
