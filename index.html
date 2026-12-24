@@ -238,7 +238,7 @@ body{height:100%;margin:0;background:#1a0b2e;overflow:hidden;font-family:"Trebuc
 #bcat{left:calc(28% + var(--h)*.78)}
 #bcat img{filter:brightness(.16) saturate(.6) drop-shadow(0 0 1.5px #7a5cff)}
 #bcat .ey,#bcat .e2{opacity:1;background:#fff8d0;box-shadow:0 0 4px 2px #ffd24a}
-#bcat .cl{position:absolute;left:55%;top:48%;width:30%;height:6%;background:#ff7a1a;border:1px solid #1a0b2e;transform:rotate(8deg)}
+#bcat .cl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .panel .st{display:inline-block;margin:2px 0;padding:1px 7px;background:var(--m);font-size:10px;letter-spacing:2px;font-weight:900}
 .on .bub.abu{animation:none}#s5 .bub.abu{transform:scale(0)}
 #st.ab .bub.abu{animation:abl 6s}@keyframes abl{0%{transform:scale(0)}4%{transform:scale(1.12)}6%{transform:scale(1)}9%{transform:scale(1) rotate(-5deg)}12%{transform:scale(1) rotate(5deg)}15%{transform:scale(1) rotate(-3deg)}18%,54%{transform:scale(1)}58%,100%{transform:scale(0)}}
@@ -651,7 +651,7 @@ addEventListener('touchend',e=>{if(e.target.closest&&e.target.closest('#rwS .lm'
 document.getElementById('sq').onclick=()=>{const f=document.getElementById('fl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
 document.getElementById('sq').style.pointerEvents='auto';
 nav.querySelectorAll('button:not(.ar)')[0].classList.add('cur');
-document.querySelectorAll('.sc').forEach((e,i)=>e.insertAdjacentHTML('afterbegin',`<div class="go${i==0||i==3?' l':''}">ゴゴゴゴ</div>`));{const bc=cat.cloneNode(true);bc.id='bcat';bc.className='';bc.removeAttribute('style');bc.insertAdjacentHTML('beforeend','<i class="cl"></i>');stEl.appendChild(bc);bcat=bc}
+document.querySelectorAll('.sc').forEach((e,i)=>e.insertAdjacentHTML('afterbegin',`<div class="go${i==0||i==3?' l':''}">ゴゴゴゴ</div>`));{const bc=cat.cloneNode(true);bc.id='bcat';bc.className='';bc.removeAttribute('style');bc.querySelector('.cj').insertAdjacentHTML('beforeend','<svg class="cl" viewBox="0 0 48 36" shape-rendering="crispEdges" aria-hidden="true"><path d="M27 17h3v1h3v1h6v-1h3v-1h1v4h-2v1h-3v1h-5v-1h-3v-1h-3z" fill="#1a0b2e"/><path d="M28 18h2v1h3v1h6v-1h3v2h-3v1h-6v-1h-3v-1h-2z" fill="#ff7a1a"/><path d="M28 18h2v1h3v1h2v1h-2v-1h-3v-1h-2z" fill="#ffb066"/><path d="M34 21h4v1h1v3h-1v1h-4v-1h-1v-3h1z" fill="#1a0b2e"/><path d="M34 22h4v3h-4z" fill="#ffd24a"/><path d="M34 22h1v1h-1z" fill="#fff"/><path d="M35 24h2v1h-2z" fill="#7a4a00"/></svg>');stEl.appendChild(bc);bcat=bc}
 let mood=null;
 const POOLS={ab:[['abu','😡'],['abu','🤬'],['abu','👎'],['abu','💢'],['abu','😤'],['abu','🤮']],
  sa:[['sx','👏'],['sx','😂'],['sx','🤣'],['sx','👍'],['sx','😏'],['sx','🙌']],
